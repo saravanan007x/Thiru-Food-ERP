@@ -19,7 +19,7 @@ npm run dev
 
 `npm run setup` creates `.env` with a random database password, starts the local database, creates the tables and asks for the **owner's name, username and password**. There is no default password. Open <http://localhost:3000> and sign in.
 
-After restarting the computer, run `npm run db:start` before `npm run dev`.
+After restarting the computer, `npm run dev` starts the bundled database automatically. `npm start` does the same for a production build.
 
 Using your own PostgreSQL instead: copy `.env.example` to `.env`, set `DATABASE_URL`, then run `npm run setup`.
 
@@ -35,6 +35,12 @@ Using your own PostgreSQL instead: copy `.env.example` to `.env`, set `DATABASE_
 8. **Monitoring**: approve the reports. Only then can the packets be handed over to sales.
 
 No sample data is shipped, so everything you see is your own.
+
+## Local workbook migration
+
+`scripts/extract-billing.ts` reads a local `Billing(2).xlsx` and writes review files to `migration-output/`. Put customer-specific alias rules in `migration-output/extraction-rules.json` before running it. The workbook, rules, manifest, reports, backups and imported database are local data and are not committed to Git.
+
+`scripts/apply-billing.ts` imports only the approved raw material masters listed in the local `migration-output/reviewed-manifest.json`. Run it without `--apply` for a dry run, then with `--isolated --apply` for a test database. A live apply requires a completed backup folder passed as `--backup=<folder>`. `scripts/verify-billing.ts` checks the imported masters and stock ledgers. Products, recipes and stock remain pending until their values are reviewed and their import paths are implemented.
 
 ## Use it on phones in the same building
 

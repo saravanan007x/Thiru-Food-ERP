@@ -9,6 +9,7 @@ next-env.d.ts
 !.env.example
 .postgres/
 backups/
+migration-output/
 src/generated/
 test-results/
 playwright-report/
