@@ -6,6 +6,9 @@ node_modules
 !.env.example
 .postgres
 backups
+migration-output
+*.xlsx
+*.xls
 src/generated
 test-results
 playwright-report

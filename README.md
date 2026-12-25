@@ -119,6 +119,8 @@ npm start                # port 3000; use -- -p 8080 for another one
 
 Put a reverse proxy with https in front, set `APP_URL` to the public address and `COOKIE_SECURE="true"`, and keep the process running with a service manager. `GET /api/health` answers 200 while the app can reach its database. To update, make a backup and repeat the commands except `setup:owner`.
 
+For Railway, connect this repository and add a PostgreSQL service in the same project. Set the app's `DATABASE_URL` to the database's private connection URL, `COOKIE_SECURE=true`, `BUSINESS_TIMEZONE=Asia/Kolkata`, and `APP_URL` to the final HTTPS domain. Set `OWNER_NAME`, `OWNER_USERNAME`, and a strong `OWNER_PASSWORD` as service secrets for first setup. The final Docker stage applies migrations, seeds units, creates the owner once, and starts the app. The local workbook, migration output, and database records are not in Git; migrate approved records separately before using the hosted ERP as the source of truth.
+
 ### Docker
 
 Add `DB_PASSWORD=<letters and digits>` to `.env`, then:

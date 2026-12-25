@@ -21,3 +21,9 @@ USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
 CMD ["node", "server.js"]
+
+# Railway uses the final stage. Keep migration tools available there; Compose still
+# selects the smaller setup and app stages above.
+FROM build AS railway
+ENV NODE_ENV=production HOSTNAME=0.0.0.0
+CMD ["sh", "-c", "npx prisma migrate deploy && npx tsx prisma/seed.ts && npx tsx scripts/setup-owner.ts && exec npm start -- -H 0.0.0.0"]
