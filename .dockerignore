@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+.postgres
+backups
+migration-output
+*.xlsx
+*.xls
+src/generated
+test-results
+playwright-report
+*.log
+*.tsbuildinfo

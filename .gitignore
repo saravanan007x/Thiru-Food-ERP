@@ -1,0 +1,22 @@
+node_modules/
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.postgres/
+backups/
+migration-output/
+src/generated/
+test-results/
+playwright-report/
+.DS_Store
+*.log
+
+# Business data stays on this computer
+Billing.xlsx
+*.xlsx
+*.xls
